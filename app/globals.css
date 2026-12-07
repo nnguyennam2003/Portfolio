@@ -10,9 +10,62 @@
   --font-ovo: "Ovo", serif;
 
   --shadow-black: 4px 4px 0 #000000;
-  --shadow-purpose: 4px 4px 0 #2a004a; 
+  --shadow-purpose: 4px 4px 0 #2a004a;
 
   --grid-template-columns-services: repeat(auto-fit, minmax(200px, 1fr));
 }
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Lenis owns smooth scrolling, so native smooth scrolling must stay off. */
+html {
+  scroll-behavior: auto;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+::selection {
+  background: #a21caf;
+  color: #fff;
+}
+
+/* Accent text for highlighted words (solid colour, no gradient) */
+.text-gradient {
+  color: #a21caf;
+}
+[data-theme="dark"] .text-gradient {
+  color: #f0abfc;
+}
+
+/* Outlined big numbers and wordmark */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--outline-color, #a1a1aa);
+}
+[data-theme="dark"] .text-outline {
+  --outline-color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes slide-x {
+  from { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { left: calc(100% - 10px); opacity: 0; }
+}
+@keyframes fill-bar {
+  0% { width: 6%; }
+  70% { width: 88%; }
+  100% { width: 88%; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}
