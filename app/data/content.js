@@ -156,6 +156,31 @@ export const community = [
   },
 ];
 
+// Landing-page templates; each card shows a full-page screenshot of the live site.
+export const uiTemplates = [
+  {
+    title: 'Tourm',
+    category: 'Travel agency',
+    description: 'Tour booking landing page with destination carousels, gallery and stats.',
+    url: 'https://ui-templates-tourm-travel-agency.vercel.app/',
+    imageKey: 'tourm',
+  },
+  {
+    title: 'Skywings',
+    category: 'Flight booking',
+    description: 'Airline landing page: hero search, popular destinations and testimonials.',
+    url: 'https://ui-templates-bice.vercel.app/',
+    imageKey: 'skywings',
+  },
+  {
+    title: 'PinVPN',
+    category: 'SaaS product',
+    description: 'VPN product site with feature bento, server map, pricing and FAQ.',
+    url: 'https://ui-templates-1e75.vercel.app/',
+    imageKey: 'pinvpn',
+  },
+];
+
 export const personalProjects = [
   {
     title: 'Apple Store',
