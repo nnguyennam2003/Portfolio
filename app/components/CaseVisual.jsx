@@ -1,7 +1,7 @@
 // Decorative, CSS-only illustrations for the case study cards (hidden from assistive tech).
 
 const panel =
-    'relative h-full min-h-[220px] rounded-2xl border border-gray-300 bg-lightHover/70 p-6 overflow-hidden flex flex-col justify-center dark:bg-white/5 dark:border-white/15'
+    'relative h-full min-h-[220px] rounded-2xl border border-gray-200 bg-white p-6 text-ink overflow-hidden dark:text-white flex flex-col justify-center dark:bg-white/5 dark:border-white/15'
 
 const caption = 'text-[10px] uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400'
 
@@ -15,7 +15,7 @@ function Stream() {
                     <div className="relative h-px mt-3 bg-gray-300 dark:bg-white/20">
                         <span
                             className={`absolute -top-[5px] w-2.5 h-2.5 rounded-full ${
-                                i === 1 ? 'bg-lime-400' : 'bg-fuchsia-600'
+                                i === 1 ? 'bg-lime' : 'bg-ink'
                             }`}
                             style={{ animation: `slide-x 3.8s ${i * 0.9}s ease-in-out infinite` }}
                         />
@@ -46,7 +46,7 @@ function Pricing() {
             ))}
             <div className="mt-1 pt-3 border-t border-dashed border-gray-400 flex justify-between font-semibold text-base">
                 <span>Total</span>
-                <span className="text-fuchsia-700 dark:text-fuchsia-300">11,880</span>
+                <span className="text-ink dark:text-lime">11,880</span>
             </div>
             <p className={`${caption} mt-2`}>Illustrative example</p>
         </div>
@@ -58,7 +58,7 @@ function Poster() {
     return (
         <div className={`${panel} gap-5`}>
             <div className="flex items-center gap-4">
-                <div className="w-20 aspect-[4/5] rounded-lg bg-fuchsia-500 dark:bg-fuchsia-300 shrink-0" />
+                <div className="w-20 aspect-[4/5] rounded-lg bg-ink dark:bg-lime shrink-0" />
                 <div className="flex-1">
                     <ul className="flex flex-wrap gap-2">
                         {steps.map((step, i) => (
@@ -66,7 +66,7 @@ function Poster() {
                                 key={step}
                                 className={`text-[11px] px-2.5 py-1 rounded-full border ${
                                     i === 1
-                                        ? 'border-fuchsia-600 text-fuchsia-700 dark:border-fuchsia-300 dark:text-fuchsia-300'
+                                        ? 'border-ink text-ink dark:border-lime dark:text-lime'
                                         : 'border-gray-400'
                                 }`}
                             >
@@ -76,7 +76,7 @@ function Poster() {
                     </ul>
                     <div className="mt-4 h-2 rounded-full bg-gray-200 dark:bg-white/15 overflow-hidden">
                         <div
-                            className="h-full rounded-full bg-fuchsia-600 dark:bg-fuchsia-300"
+                            className="h-full rounded-full bg-ink dark:bg-lime"
                             style={{ animation: 'fill-bar 4.5s ease-in-out infinite' }}
                         />
                     </div>

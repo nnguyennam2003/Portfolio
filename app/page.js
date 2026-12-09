@@ -1,4 +1,5 @@
 import Header from "@/app/components/Header";
+import Marquee from "@/app/components/Marquee";
 import Experience from "@/app/components/Experience";
 import CaseStudies from "@/app/components/CaseStudies";
 import Skills from "@/app/components/Skills";
@@ -26,6 +27,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <Header />
+      <Marquee />
       <Experience />
       <CaseStudies />
       <Skills />

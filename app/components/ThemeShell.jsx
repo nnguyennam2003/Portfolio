@@ -5,6 +5,7 @@ import { Toaster } from 'react-hot-toast'
 import Navbar from './Navbar'
 import SmoothScroll from './SmoothScroll'
 import ScrollProgress from './ScrollProgress'
+import ViewCursor from './ViewCursor'
 
 // Owns the light/dark theme plus the global chrome (smooth scroll, progress bar,
 // background, navbar). The initial theme is applied before paint by the inline
@@ -33,6 +34,7 @@ export default function ThemeShell({ children }) {
         <MotionConfig reducedMotion="user">
             <SmoothScroll>
                 <ScrollProgress />
+                <ViewCursor />
                 <Navbar isDarkMode={isDarkMode} onToggleTheme={toggleTheme} />
                 {children}
                 <Toaster position="bottom-center" />

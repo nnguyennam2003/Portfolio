@@ -1,18 +1,26 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens: a near-monochrome palette (ink on white, white on ink)
+ * with a single lime accent, a tight grotesk for every heading and long,
+ * soft "expo" easings for motion.
+ */
 @theme {
-  --color-lightHover: #fcf4ff;
-  --color-darkHover: #2a004a;
-  --color-darkTheme: #17153B;
-  --color-darkButton: #2E236C;
+  --color-ink: #0d0d0c;
+  --color-ink-2: #171716;
+  --color-mist: #f5f5f4;
+  --color-muted: #a2a4a6;
+  --color-lime: #d6ffac;
 
-  --font-outfit: "Outfit", sans-serif;
-  --font-ovo: "Ovo", serif;
+  --font-sans: var(--font-inter-tight), "Inter Tight", Arial, Helvetica, sans-serif;
 
-  --shadow-black: 4px 4px 0 #000000;
-  --shadow-purpose: 4px 4px 0 #2a004a;
+  --tracking-display: -0.035em;
 
-  --grid-template-columns-services: repeat(auto-fit, minmax(200px, 1fr));
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
 }
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
@@ -27,27 +35,77 @@ html[data-theme="dark"] {
 }
 
 ::selection {
-  background: #a21caf;
-  color: #fff;
+  background: var(--color-lime);
+  color: var(--color-ink);
 }
 
-/* Accent text for highlighted words (solid colour, no gradient) */
+/* Headings: medium weight, tight tracking, like a modern grotesk display face. */
+@utility font-display {
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+}
+
+/* Words to de-emphasise inside a headline ("What founders say."). */
 .text-gradient {
-  color: #a21caf;
+  color: var(--color-muted);
 }
 [data-theme="dark"] .text-gradient {
-  color: #f0abfc;
+  color: rgb(255 255 255 / 0.42);
 }
 
 /* Outlined big numbers and wordmark */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--outline-color, #a1a1aa);
+  -webkit-text-stroke: 1px var(--outline-color, #c4c5c7);
 }
 [data-theme="dark"] .text-outline {
-  --outline-color: rgba(255, 255, 255, 0.4);
+  --outline-color: rgba(255, 255, 255, 0.28);
 }
 
+/* Fine film grain for dark surfaces. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(4) infinite;
+}
+
+/* Text link with an underline that wipes out and back in on hover. */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.6s var(--ease-out-expo);
+}
+.link-line:hover {
+  background-size: 0% 1px;
+  background-position: 0% 100%;
+  animation: line-in 0.6s 0.35s var(--ease-out-expo) forwards;
+}
+
+@keyframes line-in {
+  to { background-size: 100% 1px; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+}
 @keyframes slide-x {
   from { left: 0; opacity: 0; }
   15% { opacity: 1; }
@@ -65,7 +123,9 @@ html[data-theme="dark"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .float {
+  .grain::after,
+  .drift,
+  .animate-marquee {
     animation: none;
   }
 }

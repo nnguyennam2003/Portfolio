@@ -66,7 +66,7 @@ export default function SequenceDiagram() {
                     </text>
                     <text x="162" y="282" fill="currentColor">4. Server returns action_id</text>
 
-                    <rect x={cx - 85} y="316" width="170" height="40" rx="8" className="fill-fuchsia-100 stroke-fuchsia-600 dark:fill-darkButton" strokeWidth="2" />
+                    <rect x={cx - 85} y="316" width="170" height="40" rx="8" className="fill-lime stroke-ink dark:fill-ink-2" strokeWidth="2" />
                     <text x={cx} y="340" textAnchor="middle" fontWeight="600" fill="currentColor">
                         5. Match the buffer
                     </text>

@@ -1,62 +1,76 @@
 import { skillGroups } from '@/app/data/content'
 import Reveal from './Reveal'
+import SectionHeading from './SectionHeading'
 import TechIcon from './TechIcon'
 
-// The stack I reach for first; shown large, then every group below as a scannable card.
+// The stack I reach for first; it gets the large dark tile of the bento grid.
 const core = ['React', 'TypeScript', 'Tailwind CSS', 'WebSocket', 'Core Web Vitals']
+
+// Column span of each group tile on a 4-column grid, in skillGroups order.
+// Rows: core(2×2) + 1 + 1 / core + 2 / 1 + 1 + 2 / 4.
+const spans = ['', '', 'lg:col-span-2', '', '', 'lg:col-span-2', 'md:col-span-2 lg:col-span-4']
 
 export default function Skills() {
     return (
-        <section id="skills" className="px-5 sm:px-8 py-24 scroll-mt-16">
-            <div className="max-w-5xl mx-auto">
-                <div className="text-center">
-                    <Reveal as="p" className="text-lg font-ovo mb-2">
-                        What I work with
-                    </Reveal>
-                    <Reveal as="h2" delay={0.1} className="text-5xl sm:text-6xl font-ovo">
-                        Skills
-                    </Reveal>
-                </div>
+        <section id="skills" className="px-5 sm:px-8 py-28 sm:py-40 scroll-mt-16">
+            <div className="max-w-7xl mx-auto">
+                <SectionHeading
+                    eyebrow="What I work with"
+                    title="Skills"
+                    muted="and tools."
+                    intro="A core I use every day, and the wider toolbox around it."
+                />
 
-                <Reveal delay={0.2} className="mt-12">
-                    <p className="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 text-center">
-                        Core stack
-                    </p>
-                    <ul className="mt-5 flex flex-wrap justify-center gap-3 sm:gap-4">
-                        {core.map((item) => (
-                            <li
-                                key={item}
-                                className="flex items-center gap-3 rounded-full bg-black px-7 py-3 font-ovo text-xl text-white sm:text-2xl dark:bg-fuchsia-300 dark:text-darkTheme"
-                            >
-                                <TechIcon name={item} size={26} className="rounded-sm bg-white p-0.5" />
-                                {item}
-                            </li>
-                        ))}
-                    </ul>
-                </Reveal>
+                <ul className="mt-16 sm:mt-24 grid gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[minmax(230px,auto)]">
+                    <Reveal
+                        as="li"
+                        className="grain relative isolate overflow-hidden flex flex-col rounded-3xl bg-ink p-7 sm:p-9 text-white md:col-span-2 lg:row-span-2"
+                    >
+                        <div
+                            aria-hidden="true"
+                            className="absolute -right-1/3 -top-1/3 -z-10 h-[120%] w-[120%] rounded-full bg-[radial-gradient(closest-side,#24505a_0%,transparent_100%)] opacity-80"
+                        />
+                        <div className="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-white/50">
+                            <span>Core stack</span>
+                            <span>Daily</span>
+                        </div>
+                        <ul className="mt-auto pt-12">
+                            {core.map((item, i) => (
+                                <li
+                                    key={item}
+                                    className="group flex items-center justify-between gap-4 border-t border-white/10 py-3.5"
+                                >
+                                    <span className="flex items-center gap-4 text-3xl sm:text-4xl font-display transition-transform duration-700 ease-out-expo group-hover:translate-x-2">
+                                        <TechIcon name={item} size={30} className="rounded-md bg-white p-1" />
+                                        {item}
+                                    </span>
+                                    <span className="text-xs tabular-nums text-white/40">{String(i + 1).padStart(2, '0')}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </Reveal>
 
-                <ul className="mt-16 grid gap-5 md:grid-cols-2">
                     {skillGroups.map((group, i) => (
                         <Reveal
                             as="li"
                             key={group.title}
-                            delay={(i % 2) * 0.1}
-                            className="rounded-3xl border border-gray-300 bg-white/60 p-6 backdrop-blur dark:border-white/15 dark:bg-white/5"
+                            delay={0.05 + (i % 3) * 0.08}
+                            className={`group flex flex-col rounded-3xl bg-mist p-6 sm:p-7 transition-colors duration-500 hover:bg-[#ececea] dark:bg-white/5 dark:hover:bg-white/[0.08] ${spans[i] ?? ''}`}
                         >
-                            <h3 className="flex items-center gap-3 font-semibold">
-                                <span className="font-ovo text-sm text-fuchsia-700 dark:text-fuchsia-300">
+                            <div className="flex items-start justify-between gap-4">
+                                <h3 className="text-xl font-display leading-tight">{group.title}</h3>
+                                <span className="text-xs tabular-nums text-gray-400 dark:text-white/40">
                                     {String(i + 1).padStart(2, '0')}
                                 </span>
-                                {group.title}
-                            </h3>
-                            <ul className="mt-4 flex flex-wrap gap-2">
+                            </div>
+                            <ul className="mt-auto flex flex-wrap gap-2 pt-10">
                                 {group.items.map((item) => (
                                     <li
                                         key={item}
-                                        className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm ${
+                                        className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm ${
                                             core.includes(item)
-                                                ? 'border-fuchsia-600 text-fuchsia-700 dark:border-fuchsia-300 dark:text-fuchsia-300'
-                                                : 'border-gray-300 text-gray-700 dark:border-white/20 dark:text-gray-200'
+                                                ? 'bg-ink text-white dark:bg-lime dark:text-ink'
+                                                : 'bg-white text-gray-700 dark:bg-white/10 dark:text-white/80'
                                         }`}
                                     >
                                         <TechIcon name={item} size={16} />

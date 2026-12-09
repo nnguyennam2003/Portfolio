@@ -1,37 +1,57 @@
-import { Mail } from 'lucide-react'
 import { siteConfig } from '@/app/data/content'
+import { BackToTop, LocalTime } from './FooterMeta'
 
+const links = [
+    { label: 'GitHub', href: siteConfig.links.github },
+    { label: 'LinkedIn', href: siteConfig.links.linkedin },
+    { label: 'Email', href: `mailto:${siteConfig.email}` },
+]
+
+// Always dark, so on the home page it continues the Contact block without a seam.
 export default function Footer() {
     return (
-        <footer className="mt-10 overflow-hidden">
-            <div className="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-300 pt-8 dark:border-white/15">
-                <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 hover:underline">
-                    <Mail className="w-5" /> {siteConfig.email}
-                </a>
-                <ul className="flex items-center gap-8">
-                    <li>
-                        <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                            GitHub
-                        </a>
-                    </li>
-                    <li>
-                        <a href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                            LinkedIn
-                        </a>
-                    </li>
-                </ul>
+        <footer className="grain relative isolate -mt-px overflow-hidden bg-ink text-white px-5 sm:px-8 pt-16">
+            <div className="max-w-7xl mx-auto grid gap-10 sm:grid-cols-3 border-t border-white/10 pt-10 text-sm">
+                <div>
+                    <p className="text-xs uppercase tracking-[0.14em] text-white/40">Local time</p>
+                    <p className="mt-3 text-white/80">
+                        Da Nang, <LocalTime />
+                    </p>
+                </div>
+                <div>
+                    <p className="text-xs uppercase tracking-[0.14em] text-white/40">Social</p>
+                    <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                        {links.map(({ label, href }) => (
+                            <li key={label}>
+                                <a
+                                    href={href}
+                                    {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                    className="text-white/80 hover:text-white transition-colors"
+                                >
+                                    {label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div className="sm:justify-self-end">
+                    <BackToTop />
+                </div>
             </div>
 
             <p
                 aria-hidden="true"
-                className="text-outline select-none text-center font-ovo font-bold leading-[0.8] text-[22vw] sm:text-[18vw] mt-8 mb-2 text-gray-300 dark:text-white/20"
+                className="select-none whitespace-nowrap text-center font-display leading-[0.78] text-[21vw] mt-16 -mb-[0.12em] bg-gradient-to-b from-white/20 to-white/0 bg-clip-text text-transparent"
             >
-                MINH NAM
+                Minh Nam
             </p>
 
-            <p className="relative text-center text-sm text-gray-600 py-5 dark:text-gray-300">
-                &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved
-            </p>
+            <div className="relative max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-2 border-t border-white/10 py-6 text-xs text-white/40">
+                <p>
+                    &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+                </p>
+                <p>Built with Next.js, Tailwind CSS and Motion.</p>
+            </div>
         </footer>
     )
 }

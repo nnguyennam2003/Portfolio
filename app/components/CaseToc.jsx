@@ -29,7 +29,7 @@ export default function CaseToc({ items }) {
                                 aria-current={isActive ? 'true' : undefined}
                                 className={`block -ml-px border-l-2 py-1.5 pl-4 text-sm transition-colors ${
                                     isActive
-                                        ? 'border-fuchsia-600 text-fuchsia-700 font-semibold dark:border-fuchsia-300 dark:text-fuchsia-300'
+                                        ? 'border-ink text-ink font-semibold dark:border-lime dark:text-lime'
                                         : 'border-transparent text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white'
                                 }`}
                             >

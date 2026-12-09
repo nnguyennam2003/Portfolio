@@ -2,82 +2,58 @@
 import Image from 'next/image'
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { ArrowDown, Download, Github, Linkedin, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { assets } from '@/assets/assets'
 import { heroContent, siteConfig } from '@/app/data/content'
 import AnchorLink from './AnchorLink'
-import Magnetic from './Magnetic'
-import TechIcon from './TechIcon'
+import { easeOutExpo as ease } from './Reveal'
 
-const ease = [0.22, 1, 0.36, 1]
+const fadeUp = (delay) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 1.2, delay, ease },
+})
 
-const badges = [
-    { label: 'React', className: 'top-2 -left-16 sm:-left-24', delay: '0s' },
-    { label: 'TypeScript', className: 'top-16 -right-20 sm:-right-28', delay: '-2s' },
-    { label: 'AI', className: '-bottom-1 -left-6 sm:-left-12', delay: '-4s' },
-]
-
+// Always-dark hero: a drifting teal glow with film grain, the headline set
+// large in the lower left, the way a studio site opens.
 export default function Header() {
     const ref = useRef(null)
     const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-    const y = useTransform(scrollYProgress, [0, 1], [0, 120])
-    const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+    const y = useTransform(scrollYProgress, [0, 1], [0, 160])
+    const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
+    const glowY = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
 
     return (
         <header
             id="home"
             ref={ref}
-            className="relative min-h-screen flex items-center justify-center px-5 pt-28 pb-16"
+            className="grain relative isolate min-h-svh overflow-hidden bg-ink text-white flex flex-col justify-end px-5 sm:px-8 pt-32 pb-10"
         >
-            <motion.div style={{ y, opacity }} className="w-full max-w-4xl mx-auto text-center flex flex-col items-center gap-5">
-                <motion.div
-                    initial={{ scale: 0.6, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.9, ease }}
-                    className="relative"
-                >
-                    <span
-                        aria-hidden="true"
-                        className="absolute -inset-2 rounded-full border border-dashed border-fuchsia-600 animate-[spin_30s_linear_infinite] dark:border-fuchsia-300"
-                    />
+            <motion.div aria-hidden="true" style={{ y: glowY }} className="absolute inset-0 -z-10">
+                <div className="drift absolute -top-1/3 left-1/2 -translate-x-1/2 w-[140vw] h-[110vh] rounded-full bg-[radial-gradient(closest-side,#2a5560_0%,#16323a_45%,transparent_100%)] opacity-90 animate-[drift_18s_ease-in-out_infinite]" />
+                <div className="drift absolute -bottom-1/3 -right-1/4 w-[70vw] h-[70vh] rounded-full bg-[radial-gradient(closest-side,#1d3b44_0%,transparent_100%)] opacity-70 animate-[drift_24s_ease-in-out_infinite_reverse]" />
+            </motion.div>
+
+            <motion.div style={{ y, opacity }} className="w-full max-w-7xl mx-auto">
+                <motion.div {...fadeUp(0.2)} className="flex items-center gap-3 text-xs uppercase tracking-[0.14em] text-white/60">
                     <Image
                         src={assets.profile_img}
                         alt={`Portrait of ${siteConfig.name}`}
                         priority
-                        className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover border-4 border-white dark:border-darkTheme"
+                        className="w-9 h-9 rounded-full object-cover"
                         style={{ objectPosition: 'center 30%' }}
                     />
-                    {badges.map(({ label, className, delay }) => (
-                        <span
-                            key={label}
-                            aria-hidden="true"
-                            style={{ animationDelay: delay }}
-                            className={`float absolute ${className} text-xs px-3 py-1 rounded-full border border-gray-300 bg-white/80 backdrop-blur shadow-sm flex items-center gap-1.5 dark:bg-darkButton/80 dark:border-white/20`}
-                        >
-                            {label === 'AI' ? <Sparkles className="w-3.5 text-fuchsia-600 dark:text-fuchsia-300" /> : <TechIcon name={label} size={14} />}
-                            {label}
-                        </span>
-                    ))}
+                    {siteConfig.role} · {siteConfig.location}
                 </motion.div>
 
-                <motion.p
-                    initial={{ opacity: 0, y: -12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.25, duration: 0.6 }}
-                    className="flex items-center gap-2 text-xl font-ovo"
-                >
-                    {heroContent.eyebrow}
-                    <Image src={assets.hand_icon} alt="" className="w-6" />
-                </motion.p>
-
-                <h1 className="font-ovo text-4xl sm:text-6xl lg:text-7xl leading-[1.08]">
+                <h1 className="mt-6 max-w-5xl text-[2.75rem] sm:text-7xl lg:text-[5.5rem] font-display leading-[1.02]">
                     {heroContent.title.map(({ text, accent }, i) => (
-                        <span key={`${text}-${i}`} className="inline-block overflow-hidden align-bottom pb-2">
+                        <span key={`${text}-${i}`} className="inline-block overflow-hidden align-bottom pb-[0.08em]">
                             <motion.span
-                                initial={{ y: '115%' }}
+                                initial={{ y: '110%' }}
                                 animate={{ y: 0 }}
-                                transition={{ duration: 0.85, delay: 0.35 + i * 0.07, ease }}
-                                className={`inline-block ${accent ? 'text-gradient' : ''}`}
+                                transition={{ duration: 1.3, delay: 0.3 + i * 0.06, ease }}
+                                className={`inline-block ${accent ? 'text-white/45' : ''}`}
                             >
                                 {text}
                             </motion.span>
@@ -86,76 +62,58 @@ export default function Header() {
                     ))}
                 </h1>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1, duration: 0.6 }}
-                    className="max-w-xl font-ovo text-gray-700 dark:text-gray-200"
-                >
-                    {heroContent.summary}
-                </motion.p>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.1, duration: 0.6 }}
-                    className="flex flex-col sm:flex-row items-center gap-4 mt-2"
-                >
-                    <Magnetic>
-                        <AnchorLink
-                            href="/#case-studies"
-                            className="px-9 py-3 rounded-full bg-black text-white flex items-center gap-2 dark:bg-darkButton"
-                        >
-                            View case studies <ArrowDown className="w-4" />
-                        </AnchorLink>
-                    </Magnetic>
-                    <Magnetic>
-                        <a
-                            href="/resume.pdf"
-                            download
-                            className="px-9 py-3 rounded-full border border-gray-500 flex items-center gap-2 backdrop-blur-sm dark:border-white"
-                        >
-                            My resume <Download className="w-4" />
-                        </a>
-                    </Magnetic>
-                    <div className="flex items-center gap-5 sm:ml-2">
-                        <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                            <Github />
-                        </a>
-                        <a href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                            <Linkedin />
-                        </a>
+                <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+                    <div>
+                        <motion.p {...fadeUp(0.9)} className="max-w-md text-white/70">
+                            {heroContent.summary}
+                        </motion.p>
+                        <motion.div {...fadeUp(1)} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
+                            <AnchorLink href="/#case-studies" className="link-line group inline-flex items-center gap-2">
+                                View case studies
+                                <ArrowRight className="w-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
+                            </AnchorLink>
+                            <a href="/resume.pdf" download className="link-line group inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors">
+                                Download resume
+                                <ArrowUpRight className="w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            </a>
+                            <span className="flex items-center gap-5 text-white/70">
+                                <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                                    GitHub
+                                </a>
+                                <a href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                                    LinkedIn
+                                </a>
+                            </span>
+                        </motion.div>
                     </div>
-                </motion.div>
 
-                <motion.ul
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.25, duration: 0.7 }}
-                    className="grid grid-cols-3 gap-3 sm:gap-4 w-full max-w-xl mt-6"
-                >
-                    {heroContent.stats.map(({ value, label }) => (
-                        <li
-                            key={label}
-                            className="rounded-2xl border border-gray-300 bg-white/50 backdrop-blur px-3 py-4 dark:bg-white/5 dark:border-white/15"
-                        >
-                            <p className="text-2xl sm:text-3xl font-ovo leading-none">{value}</p>
-                            <p className="mt-2 text-xs leading-4 text-gray-600 dark:text-gray-300">{label}</p>
-                        </li>
-                    ))}
-                </motion.ul>
+                    <motion.ul {...fadeUp(1.1)} className="grid grid-cols-3 gap-6 sm:gap-10 border-t border-white/15 pt-5">
+                        {heroContent.stats.map(({ value, label }) => (
+                            <li key={label}>
+                                <p className="text-3xl sm:text-4xl font-display leading-none">{value}</p>
+                                <p className="mt-2 text-xs leading-4 text-white/50">{label}</p>
+                            </li>
+                        ))}
+                    </motion.ul>
+                </div>
             </motion.div>
 
-            <div aria-hidden="true" className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs text-gray-500 dark:text-gray-300">
-                <span>Scroll</span>
-                <span className="relative block h-8 w-px bg-gray-300 overflow-hidden dark:bg-white/20">
+            <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.6, duration: 1 }}
+                className="absolute right-5 sm:right-8 top-1/2 hidden md:flex items-center gap-3 text-xs text-white/60 [writing-mode:vertical-rl]"
+            >
+                Scroll
+                <span className="relative block w-px h-12 bg-white/15 overflow-hidden">
                     <motion.span
-                        className="absolute inset-x-0 top-0 h-3 bg-fuchsia-600 dark:bg-fuchsia-300"
-                        animate={{ y: [-12, 32] }}
-                        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                        className="absolute inset-x-0 top-0 h-4 bg-white"
+                        animate={{ y: [-16, 48] }}
+                        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
                     />
                 </span>
-            </div>
+            </motion.div>
         </header>
     )
 }

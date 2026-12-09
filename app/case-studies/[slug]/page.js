@@ -19,7 +19,7 @@ const tocItems = [
 ];
 
 const card =
-  "rounded-2xl border border-gray-300 bg-white/60 backdrop-blur p-6 dark:bg-white/5 dark:border-white/15";
+  "rounded-2xl bg-mist p-6 dark:bg-white/5";
 
 export function generateStaticParams() {
   return caseStudies.map(({ slug }) => ({ slug }));
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }) {
 }
 
 const Heading = ({ children }) => (
-  <Reveal as="h2" className="text-3xl sm:text-4xl font-ovo mb-6">
+  <Reveal as="h2" className="text-3xl sm:text-4xl font-display mb-6">
     {children}
   </Reveal>
 );
@@ -84,24 +84,24 @@ export default async function CaseStudyPage({ params }) {
 
         <header className="mt-8 max-w-3xl">
           <Reveal className="flex items-center gap-3">
-            <span className="text-outline text-5xl font-ovo leading-none text-gray-400">
+            <span className="text-outline text-5xl font-display leading-none text-gray-400">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-xs px-3 py-1 rounded-full border border-fuchsia-600 text-fuchsia-700 dark:border-fuchsia-300 dark:text-fuchsia-300">
+            <span className="text-xs px-3 py-1 rounded-full bg-lime text-ink">
               {study.kicker}
             </span>
           </Reveal>
-          <Reveal as="h1" delay={0.1} className="mt-5 text-4xl sm:text-6xl font-ovo leading-[1.1]">
+          <Reveal as="h1" delay={0.1} className="mt-5 text-4xl sm:text-6xl font-display leading-[1.1]">
             {study.title}
           </Reveal>
           <Reveal as="ul" delay={0.2} className="flex flex-wrap gap-2 mt-6">
             {study.tags.map((tag) => (
-              <li key={tag} className="text-xs px-3 py-1 rounded-full bg-black/5 leading-5 dark:bg-white/10">
+              <li key={tag} className="text-xs px-3 py-1 rounded-full bg-black/[0.06] leading-5 dark:bg-white/10">
                 {tag}
               </li>
             ))}
           </Reveal>
-          <Reveal delay={0.3} className={`${card} mt-8 border-l-4 !border-l-fuchsia-600`}>
+          <Reveal delay={0.3} className={`${card} mt-8 border-l-4 !border-l-ink dark:!border-l-lime`}>
             <p className="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">My role</p>
             <p className="mt-2 text-gray-700 dark:text-gray-200">{study.role}</p>
           </Reveal>
@@ -130,7 +130,7 @@ export default async function CaseStudyPage({ params }) {
               <ul className="grid gap-4">
                 {study.problem.map((item, i) => (
                   <Reveal as="li" key={item} delay={i * 0.08} className={`${card} flex gap-4`}>
-                    <span className="grid place-items-center w-8 h-8 shrink-0 rounded-full bg-fuchsia-600 text-white text-sm">
+                    <span className="grid place-items-center w-8 h-8 shrink-0 rounded-full bg-ink text-white text-sm">
                       {i + 1}
                     </span>
                     <span className="leading-7">{item}</span>
@@ -144,13 +144,13 @@ export default async function CaseStudyPage({ params }) {
               <ol className="relative flex flex-col gap-6 pl-12">
                 <span
                   aria-hidden="true"
-                  className="absolute left-[15px] top-2 bottom-2 w-px bg-fuchsia-600 dark:bg-fuchsia-300"
+                  className="absolute left-[15px] top-2 bottom-2 w-px bg-ink dark:bg-lime"
                 />
                 {study.solution.map((step, i) => (
                   <Reveal as="li" key={step.title} className="relative">
                     <span
                       aria-hidden="true"
-                      className="absolute -left-12 top-4 grid place-items-center w-8 h-8 rounded-full border-2 border-fuchsia-600 bg-white text-sm font-semibold dark:bg-darkTheme"
+                      className="absolute -left-12 top-4 grid place-items-center w-8 h-8 rounded-full border-2 border-ink bg-white text-sm font-semibold dark:bg-ink"
                     >
                       {i + 1}
                     </span>
@@ -166,15 +166,15 @@ export default async function CaseStudyPage({ params }) {
 
             <section id="outcome" className="scroll-mt-28">
               <Heading>Outcome</Heading>
-              <Reveal className="rounded-3xl p-px bg-fuchsia-600 dark:bg-fuchsia-300">
-                <div className="rounded-[calc(1.5rem-1px)] bg-white p-6 sm:p-8 dark:bg-[#1d1a4a]">
+              <Reveal className="rounded-3xl p-px bg-ink dark:bg-lime">
+                <div className="rounded-[calc(1.5rem-1px)] bg-white p-6 sm:p-8 dark:bg-ink-2">
                   <p className="leading-7">{study.outcome}</p>
                 </div>
               </Reveal>
 
-              <Reveal as="blockquote" className="mt-10 border-l-4 border-fuchsia-600 pl-6">
+              <Reveal as="blockquote" className="mt-10 border-l-4 border-ink pl-6">
                 <p className="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">Takeaway</p>
-                <p className="mt-3 text-xl sm:text-2xl font-ovo leading-snug">{study.takeaway}</p>
+                <p className="mt-3 text-xl sm:text-2xl font-display leading-snug">{study.takeaway}</p>
               </Reveal>
             </section>
           </article>
@@ -183,11 +183,11 @@ export default async function CaseStudyPage({ params }) {
         <nav aria-label="Next case study" className="mt-24">
           <Link
             href={`/case-studies/${next.slug}`}
-            className="group flex items-center justify-between gap-6 rounded-3xl border border-gray-300 bg-white/60 backdrop-blur p-6 sm:p-8 hover:bg-lightHover transition dark:bg-white/5 dark:border-white/15 dark:hover:bg-darkButton"
+            className="group flex items-center justify-between gap-6 rounded-3xl bg-mist p-6 sm:p-8 transition hover:bg-lime dark:bg-white/5 dark:hover:bg-white/10"
           >
             <span>
               <span className="block text-sm text-gray-600 dark:text-gray-300">Next case study</span>
-              <span className="block mt-1 text-2xl sm:text-3xl font-ovo">{next.title}</span>
+              <span className="block mt-1 text-2xl sm:text-3xl font-display">{next.title}</span>
             </span>
             <ArrowRight className="w-7 shrink-0 transition-transform duration-300 group-hover:translate-x-2" />
           </Link>

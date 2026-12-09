@@ -1,10 +1,11 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { useLenis } from 'lenis/react'
 import AnchorLink from './AnchorLink'
 import useActiveSection from '@/app/hooks/useActiveSection'
+import { siteConfig } from '@/app/data/content'
 
 const navLinks = [
     { id: 'experience', label: 'Experience' },
@@ -14,6 +15,7 @@ const navLinks = [
     { id: 'contact', label: 'Contact' },
 ]
 const sectionIds = navLinks.map(({ id }) => id)
+const ease = [0.76, 0, 0.24, 1]
 
 export default function Navbar({ isDarkMode, onToggleTheme }) {
     const [isScroll, setIsScroll] = useState(false)
@@ -22,106 +24,127 @@ export default function Navbar({ isDarkMode, onToggleTheme }) {
     const lenis = useLenis()
 
     useEffect(() => {
-        const onScroll = () => setIsScroll(window.scrollY > 40)
+        const onScroll = () => setIsScroll(window.scrollY > 120)
         onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
-    // Freeze page scroll while the mobile menu is open.
+    // Freeze page scroll while the menu is open.
     useEffect(() => {
         if (!lenis) return
         if (isMenuOpen) lenis.stop()
         else lenis.start()
     }, [isMenuOpen, lenis])
 
+    useEffect(() => {
+        if (!isMenuOpen) return
+        const onKey = (event) => event.key === 'Escape' && setIsMenuOpen(false)
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    }, [isMenuOpen])
+
     const closeMenu = () => setIsMenuOpen(false)
 
     return (
         <>
-            <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+            {/* White text with difference blending: reads on both light and dark sections. */}
+            <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference text-white">
                 <nav
                     aria-label="Main"
-                    className={`pointer-events-auto flex items-center gap-2 rounded-full border pl-2 pr-2 py-2 backdrop-blur-xl transition-all duration-500 ${
-                        isScroll
-                            ? 'bg-white/70 border-gray-300/60 shadow-lg shadow-black/5 dark:bg-darkTheme/70 dark:border-white/10'
-                            : 'bg-white/40 border-white/50 dark:bg-white/5 dark:border-white/10'
-                    }`}
+                    className="mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-6 px-5 sm:px-8 h-20 text-sm"
                 >
-                    <ul className="hidden md:flex items-center">
-                        {navLinks.map(({ id, label }) => (
+                    <ul
+                        className={`col-start-2 hidden md:flex items-center gap-7 transition-all duration-700 ease-out-expo ${
+                            isScroll ? 'opacity-0 -translate-y-2 pointer-events-none' : 'opacity-100'
+                        }`}
+                    >
+                        {navLinks.slice(0, -1).map(({ id, label }) => (
                             <li key={id}>
                                 <AnchorLink
                                     href={`/#${id}`}
-                                    className="relative block px-4 py-1.5 text-sm font-ovo"
                                     aria-current={active === id ? 'true' : undefined}
+                                    className={`transition-opacity duration-300 hover:opacity-100 ${
+                                        active === id ? 'opacity-100' : 'opacity-60'
+                                    }`}
                                 >
-                                    {active === id && (
-                                        <motion.span
-                                            layoutId="nav-pill"
-                                            className="absolute inset-0 rounded-full bg-black/10 dark:bg-white/15"
-                                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                                        />
-                                    )}
-                                    <span className="relative">{label}</span>
+                                    {label}
                                 </AnchorLink>
                             </li>
                         ))}
                     </ul>
 
-                    <button
-                        type="button"
-                        onClick={onToggleTheme}
-                        aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-                        className="grid place-items-center w-9 h-9 rounded-full hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer"
-                    >
-                        {isDarkMode ? <Sun className="w-5" /> : <Moon className="w-5" />}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setIsMenuOpen(true)}
-                        aria-label="Open menu"
-                        className="md:hidden grid place-items-center w-9 h-9 rounded-full hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer"
-                    >
-                        <Menu className="w-5" />
-                    </button>
+                    <div className="col-start-3 justify-self-end flex items-center gap-5">
+                        <button
+                            type="button"
+                            onClick={onToggleTheme}
+                            aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+                            className="grid place-items-center w-8 h-8 opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
+                        >
+                            {isDarkMode ? <Sun className="w-4" /> : <Moon className="w-4" />}
+                        </button>
+                        <AnchorLink href="/#contact" className="hidden sm:flex items-center gap-2">
+                            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-white" />
+                            Contact
+                        </AnchorLink>
+                        <button
+                            type="button"
+                            onClick={() => setIsMenuOpen(true)}
+                            aria-label="Open menu"
+                            aria-expanded={isMenuOpen}
+                            className={`cursor-pointer ${isScroll ? '' : 'md:hidden'}`}
+                        >
+                            Menu
+                        </button>
+                    </div>
                 </nav>
             </header>
 
             <AnimatePresence>
                 {isMenuOpen && (
                     <motion.div
-                        key="mobile-menu"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="fixed inset-0 z-[70] bg-white/92 backdrop-blur-xl dark:bg-darkTheme/95 flex flex-col justify-center px-10"
+                        key="menu"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Menu"
+                        initial={{ clipPath: 'inset(0 0 100% 0)' }}
+                        animate={{ clipPath: 'inset(0 0 0% 0)' }}
+                        exit={{ clipPath: 'inset(0 0 100% 0)' }}
+                        transition={{ duration: 0.8, ease }}
+                        className="fixed inset-0 z-[70] bg-ink text-white flex flex-col px-5 sm:px-8"
                     >
-                        <button
-                            type="button"
-                            onClick={closeMenu}
-                            aria-label="Close menu"
-                            className="absolute top-6 right-6 grid place-items-center w-10 h-10 rounded-full border border-gray-400 cursor-pointer"
-                        >
-                            <X className="w-5" />
-                        </button>
-                        <ul className="flex flex-col gap-4">
+                        <div className="flex items-center justify-between h-20 text-sm">
+                            <span className="font-display text-lg tracking-tight">
+                                {siteConfig.shortName}
+                                <span className="text-white/50">©</span>
+                            </span>
+                            <button type="button" onClick={closeMenu} className="cursor-pointer">
+                                Close
+                            </button>
+                        </div>
+                        <ul className="mt-auto mb-16 flex flex-col">
                             {navLinks.map(({ id, label }, i) => (
-                                <motion.li
-                                    key={id}
-                                    initial={{ opacity: 0, y: 24 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.05 + i * 0.06, duration: 0.4 }}
-                                >
-                                    <AnchorLink
-                                        href={`/#${id}`}
-                                        onClick={closeMenu}
-                                        className="font-ovo text-4xl"
+                                <li key={id} className="overflow-hidden border-t border-white/10 last:border-b">
+                                    <motion.div
+                                        initial={{ y: '100%' }}
+                                        animate={{ y: 0 }}
+                                        exit={{ y: '100%' }}
+                                        transition={{ duration: 0.9, delay: 0.25 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
                                     >
-                                        {label}
-                                    </AnchorLink>
-                                </motion.li>
+                                        <AnchorLink
+                                            href={`/#${id}`}
+                                            onClick={closeMenu}
+                                            className="group flex items-baseline justify-between py-3 font-display text-5xl sm:text-7xl"
+                                        >
+                                            <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-3">
+                                                {label}
+                                            </span>
+                                            <span className="text-sm text-white/40 tabular-nums">
+                                                {String(i + 1).padStart(2, '0')}
+                                            </span>
+                                        </AnchorLink>
+                                    </motion.div>
+                                </li>
                             ))}
                         </ul>
                     </motion.div>

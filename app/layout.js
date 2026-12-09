@@ -1,20 +1,14 @@
-import { Outfit, Ovo } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import ThemeShell from "@/app/components/ThemeShell";
 import Footer from "@/app/components/Footer";
 import { siteConfig } from "@/app/data/content";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-outfit",
-});
-
-const ovo = Ovo({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-ovo",
+const interTight = Inter_Tight({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter-tight",
 });
 
 const title = `${siteConfig.name} — ${siteConfig.role}`;
@@ -56,7 +50,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
-        className={`${outfit.variable} ${ovo.variable} antialiased font-outfit leading-8 overflow-x-hidden !transition-colors duration-500 bg-white text-gray-900 dark:bg-darkTheme dark:text-white`}
+        className={`${interTight.variable} antialiased font-sans leading-7 overflow-x-hidden !transition-colors duration-500 bg-white text-ink dark:bg-ink dark:text-white`}
       >
         <ThemeShell>
           {children}
